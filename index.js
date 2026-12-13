@@ -21,7 +21,14 @@ app.get('/', (req, res) => {
 
 
 
-mongoose.connect("mongodb+srv://isaacmwesigwa7:HxEjE2YJ8jrQnSxC@backenddb.rteau.mongodb.net/Node-API?retryWrites=true&w=majority&appName=BackendDB")
+const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri) {
+    console.error("MONGODB_URI is not set. Put it in .env and run: node --env-file=.env index.js");
+    process.exit(1);
+}
+
+mongoose.connect(mongoUri)
     .then(() => {
         console.log("Connected to database!");
         app.listen(3000, () => {
